@@ -1,0 +1,30 @@
+from machine import Pin
+import time
+from neopixel import Neopixel
+
+#variables for the LED strip
+numpix = 6
+strip = Neopixel(numpix, 0, 28, "GRB")
+
+#colour variables
+red = (255, 0, 0)
+blue = (0, 0, 255)
+blank = (0, 0, 0)
+
+#commands
+for x in range(5):
+    strip.set_pixel(x, red)
+    strip.show()
+    time.sleep(0.5)
+    
+    strip.set_pixel(x, blank)
+    strip.show()
+    
+for y in range(5):
+    strip.set_pixel(5-y, red)
+    strip.show()
+    time.sleep(0.5)
+    
+    strip.set_pixel(5-y, blank)
+    strip.show()
+
