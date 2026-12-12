@@ -1,0 +1,14 @@
+from machine import Pin
+import time
+from neopixel import Neopixel
+
+numpix = 10
+strip = Neopixel(numpix, 0, 28, "GRB")
+red = (255, 0, 0)
+blank = (0,0,0)
+
+strip.fill(red)
+strip.show()
+time.sleep(2)
+strip.fill(blank)
+strip.show()
