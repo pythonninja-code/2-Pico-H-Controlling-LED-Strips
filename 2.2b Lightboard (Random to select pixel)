@@ -1,0 +1,24 @@
+###simple use of random to select pixels###
+from machine import Pin
+import time
+from neopixel import Neopixel
+import random
+
+numpix = 10
+strip = Neopixel(numpix, 0, 28, "GRB")
+red = (255, 0, 0)
+yellow = (255, 255, 0)
+green = (0, 255, 0)
+blank = (0,0,0)
+strip.brightness(50)
+
+colours = [red, green, yellow]
+strip.fill(blank)
+strip.show()
+
+for x in range(10):
+    colour = random.choice(colours)
+    num = random.randint(0,9)
+    strip.set_pixel(num,colour)
+    strip.show()
+    time.sleep(0.2)
