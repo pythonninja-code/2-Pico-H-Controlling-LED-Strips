@@ -1,0 +1,43 @@
+###Use RANDOM to select colour###
+###Fills LED strip with random colour in a loop###
+from machine import Pin
+from neopixel import Neopixel
+import time
+import random
+
+#Variables for LED strip
+numpix = 10
+strip = Neopixel(numpix, 0, 28, "GRB")
+strip.brightness(50)
+
+#colour variables
+red = (0, 255, 0)
+green = (255, 0, 0)
+blue = (0, 0, 255)
+blank = (0,0,0)
+purple = (204, 0, 255)
+
+#makes sure LED strip is blank when program runs
+strip.fill(blank)
+strip.show()
+
+#using random to select colour from a list
+colourlist = [red,green,blue]
+
+#commands
+for x in range(5):
+    colour = random.choice(colourlist)
+    strip.fill(colour)
+    strip.show()
+    time.sleep(1)
+    strip.fill(blank)
+    strip.show()
+    time.sleep(0.1)
+    
+#command after escaped the loop
+strip.fill(purple)
+strip.show()
+time.sleep(2)
+strip.fill(blank)
+strip.show()
+
