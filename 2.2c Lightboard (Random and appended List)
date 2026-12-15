@@ -1,0 +1,36 @@
+###Random to select pixels and colour###
+###Selected pixels appended to a list###
+###While loop breaks when list gets to length 10###
+from machine import Pin
+import time
+from neopixel import Neopixel
+import random
+
+numpix = 10
+strip = Neopixel(numpix, 0, 28, "GRB")
+red = (255, 0, 0)
+yellow = (255, 255, 0)
+green = (0, 255, 0)
+blank = (0,0,0)
+strip.brightness(50)
+
+colours = [red, green, yellow]
+selected = [ ]
+strip.fill(blank)
+strip.show()
+
+while True:
+    colour = random.choice(colours)
+    num = random.randint(0,9)
+    if num in selected:
+        num = random.randint(0,9)
+    else:
+        selected.append(num)
+    print(selected)
+    if len(selected) == 10:
+        break
+    strip.set_pixel(num,colour)
+    strip.show()
+    time.sleep(0.2)
+
+
