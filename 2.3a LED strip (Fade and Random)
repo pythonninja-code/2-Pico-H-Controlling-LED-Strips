@@ -1,0 +1,30 @@
+###Fading Strip Brightness###
+from machine import Pin
+from neopixel import Neopixel
+import time
+
+#Variables for LED strip
+var1 = 0
+numpix = 14
+strip = Neopixel(numpix, 0, 28, "RGB")
+
+#colour variables
+red = (0, 255, 0)
+green = (255, 0, 0)
+blue = (0, 0, 255)
+blank = (0,0,0)
+
+#commands
+for x in range(5):
+    strip.brightness(var1)
+    strip.fill(red)
+    strip.show()
+    time.sleep(1)
+    var1 = var1 + 50
+    
+#command after escaped the loop
+strip.fill(blue)
+strip.show()
+strip.fill(blank)
+strip.show()
+
